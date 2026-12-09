@@ -1,0 +1,254 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #10101a;
+    color: white;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    padding: 25px 8%;
+    background: #191927;
+    align-items: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+section {
+    padding: 80px 10%;
+    min-height: 250px;
+}
+
+#home {
+    min-height: 450px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+}
+
+h1 {
+    color: #a78bfa;
+    margin-bottom: 20px;
+}
+
+p {
+    line-height: 1.7;
+}
+
+input, textarea {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 5px;
+    border: none;
+}
+
+button {
+    background: #8b5cf6;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+#project-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+#project-list div {
+    background: #191927;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #383850;
+}
+
+#project-list h2 {
+    color: #a78bfa;
+    margin-bottom: 15px;
+}
+
+#project-list p {
+    margin-bottom: 12px;
+}
+
+#project-list a {
+    color: #a78bfa;
+}
+
+/* Home Section Layout */
+.home-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    text-align: left;
+}
+
+.home-text {
+    flex: 1;
+}
+
+.home-text h2 {
+    margin-bottom: 20px;
+}
+
+.home-image img {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid white;
+}
+
+.home-button {
+    display: inline-block;
+    background: white;
+    color: #6941c6;
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+@media (max-width: 600px) {
+    .home-content {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+}
+
+/* Skills Section */
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.skill-card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-8px);
+    background: #eee9ff;
+}
+
+.skill-card h2 {
+    color: #6941c6;
+    margin-bottom: 10px;
+}
+
+/* Project Cards */
+.project-card {
+    text-align: left;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+}
+
+.project-card a {
+    display: inline-block;
+    margin-top: 12px;
+    background: #6941c6;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.project-card a:hover {
+    background: #48249c;
+}
+
+/* Footer */
+footer {
+    background: #17172f;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+footer h2 {
+    margin-bottom: 15px;
+}
+
+.social-links {
+    margin: 15px 0;
+}
+
+.social-links a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+    font-weight: bold;
+}
+
+.social-links a:hover {
+    color: #a78bfa;
+}
+
+footer p {
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.certificate-badge {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+    margin-bottom: 20px;
+}
+
+.certification-card {
+    max-width: 400px;
+    margin: auto;
+    text-align: center;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.certification-card h2 {
+    color: #6941c6;
+    margin-bottom: 15px;
+}
+
+.certification-card a {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 22px;
+    background: #6941c6;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
