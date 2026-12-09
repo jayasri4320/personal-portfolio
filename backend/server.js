@@ -1,82 +1,73 @@
 
 const express = require("express");
 const cors = require("cors");
-
+const path = require("path");
 const db = require("./database");
 
 const app = express();
+const PORT = process.env.PORT || 5000;
 
 app.use(cors());
 app.use(express.json());
 
-// Home route
-app.get("/", (req, res) => {
+// Serve frontend files
+app.use(express.static(path.join(__dirname, "../frontend")));
+
+// Backend status
+app.get("/api", (req, res) => {
     res.send("Portfolio Backend is Running!");
 });
 
 // Get all projects
 app.get("/projects", (req, res) => {
-    const projects = db.prepare(
-        "SELECT * FROM projects"
-    ).all();
-
-    res.json(projects);
+    try {
+        const projects = db.prepare("SELECT * FROM projects").all();
+        res.json(projects);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
 });
 
-// Add project
+// Add a project
 app.post("/projects", (req, res) => {
-    const {
-        title,
-        description,
-        technologies,
-        github_link
-    } = req.body;
+    try {
+        const { title, description, technologies, github_link } = req.body;
 
-    if (!title) {
-        return res.status(400).json({
-            error: "Project title is required"
+        const result = db.prepare(`
+            INSERT INTO projects
+            (title, description, technologies, github_link)
+            VALUES (?, ?, ?, ?)
+        `).run(title, description, technologies, github_link);
+
+        res.json({
+            message: "Project added successfully!",
+            id: result.lastInsertRowid
         });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
     }
-
-    const result = db.prepare(`
-        INSERT INTO projects
-        (title, description, technologies, github_link)
-        VALUES (?, ?, ?, ?)
-    `).run(
-        title,
-        description,
-        technologies,
-        github_link
-    );
-
-    res.json({
-        message: "Project added successfully!",
-        id: result.lastInsertRowid
-    });
 });
 
-// Save contact message
+// Save contact messages
 app.post("/contact", (req, res) => {
-    const { name, email, message } = req.body;
+    try {
+        const { name, email, message } = req.body;
 
-    if (!name || !email || !message) {
-        return res.status(400).json({
-            error: "All fields are required"
+        const result = db.prepare(`
+            INSERT INTO messages (name, email, message)
+            VALUES (?, ?, ?)
+        `).run(name, email, message);
+
+        res.json({
+            message: "Message submitted successfully!",
+            id: result.lastInsertRowid
         });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
     }
-
-    db.prepare(`
-        INSERT INTO messages (name, email, message)
-        VALUES (?, ?, ?)
-    `).run(name, email, message);
-
-    res.json({
-        message: "Message sent successfully!"
-    });
 });
 
 // Start server
-app.listen(5000, () => {
-    console.log("Database connected successfully!");
-    console.log("Server running on port 5000");
+app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Server running on port ${PORT}`);
 });

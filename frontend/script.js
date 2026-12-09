@@ -3,7 +3,12 @@
 
 async function loadProjects() {
     try {
-        const response = await fetch("http://localhost:5000/projects");
+        const response = await fetch("/projects");
+
+        if (!response.ok) {
+            throw new Error("Unable to load projects");
+        }
+
         const projects = await response.json();
 
         const projectList = document.getElementById("project-list");
@@ -38,41 +43,43 @@ loadProjects();
 // Contact Form Submission
 const contactForm = document.getElementById("contactForm");
 
-contactForm.addEventListener("submit", async function(event) {
+if (contactForm) {
+    contactForm.addEventListener("submit", async function(event) {
 
-    event.preventDefault();
+        event.preventDefault();
 
-    const name = document.getElementById("name").value;
-    const email = document.getElementById("email").value;
-    const message = document.getElementById("message").value;
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const message = document.getElementById("message").value;
 
-    try {
-        const response = await fetch("http://localhost:5000/contact", {
-            method: "POST",
+        try {
+            const response = await fetch("/contact", {
+                method: "POST",
 
-            headers: {
-                "Content-Type": "application/json"
-            },
+                headers: {
+                    "Content-Type": "application/json"
+                },
 
-            body: JSON.stringify({
-                name: name,
-                email: email,
-                message: message
-            })
-        });
+                body: JSON.stringify({
+                    name: name,
+                    email: email,
+                    message: message
+                })
+            });
 
-        const result = await response.json();
+            const result = await response.json();
 
-        if (!response.ok) {
-            throw new Error(result.error || "Something went wrong");
+            if (!response.ok) {
+                throw new Error(result.error || "Something went wrong");
+            }
+
+            alert("Message sent successfully!");
+
+            contactForm.reset();
+
+        } catch (error) {
+            console.error(error);
+            alert("Unable to send message. Please try again.");
         }
-
-        alert("Message sent successfully!");
-
-        contactForm.reset();
-
-    } catch (error) {
-        console.error(error);
-        alert("Unable to send message. Please try again.");
-    }
-});
+    });
+}
