@@ -1,73 +1,65 @@
 
 const express = require("express");
 const cors = require("cors");
-const path = require("path");
-const db = require("./database");
+const Database = require("better-sqlite3");
 
 const app = express();
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 3000;
 
-app.use(cors());
+app.use(cors({
+    origin: [
+        "https://personal-portfolio-5-j497.onrender.com"
+    ]
+}));
+
 app.use(express.json());
 
-// Serve frontend files
-app.use(express.static(path.join(__dirname, "../frontend")));
+const db = new Database("portfolio.db");
 
-// Backend status
-app.get("/api", (req, res) => {
+db.exec(`
+    CREATE TABLE IF NOT EXISTS messages (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        email TEXT NOT NULL,
+        message TEXT NOT NULL,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    )
+`);
+
+app.get("/", (req, res) => {
     res.send("Portfolio Backend is Running!");
 });
 
-// Get all projects
-app.get("/projects", (req, res) => {
-    try {
-        const projects = db.prepare("SELECT * FROM projects").all();
-        res.json(projects);
-    } catch (error) {
-        res.status(500).json({ error: error.message });
-    }
-});
-
-// Add a project
-app.post("/projects", (req, res) => {
-    try {
-        const { title, description, technologies, github_link } = req.body;
-
-        const result = db.prepare(`
-            INSERT INTO projects
-            (title, description, technologies, github_link)
-            VALUES (?, ?, ?, ?)
-        `).run(title, description, technologies, github_link);
-
-        res.json({
-            message: "Project added successfully!",
-            id: result.lastInsertRowid
-        });
-    } catch (error) {
-        res.status(500).json({ error: error.message });
-    }
-});
-
-// Save contact messages
 app.post("/contact", (req, res) => {
-    try {
-        const { name, email, message } = req.body;
+    const { name, email, message } = req.body;
 
-        const result = db.prepare(`
+    if (!name || !email || !message) {
+        return res.status(400).json({
+            error: "Please fill in all fields."
+        });
+    }
+
+    try {
+        const insert = db.prepare(`
             INSERT INTO messages (name, email, message)
             VALUES (?, ?, ?)
-        `).run(name, email, message);
+        `);
 
-        res.json({
-            message: "Message submitted successfully!",
-            id: result.lastInsertRowid
+        insert.run(name.trim(), email.trim(), message.trim());
+
+        res.status(201).json({
+            success: true,
+            message: "Message saved successfully!"
         });
     } catch (error) {
-        res.status(500).json({ error: error.message });
+        console.error(error);
+
+        res.status(500).json({
+            error: "Unable to save message."
+        });
     }
 });
 
-// Start server
-app.listen(PORT, "0.0.0.0", () => {
+app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
 });

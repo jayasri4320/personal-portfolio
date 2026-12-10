@@ -252,3 +252,91 @@ footer p {
     text-decoration: none;
 }
 
+/* Skills and Projects Layout */
+
+.skills-container,
+.projects-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 35px;
+}
+
+/* Skill Cards */
+
+.skill-card {
+    background: #ffffff;
+    color: #222222;
+    padding: 30px;
+    border-radius: 18px;
+    min-height: 180px;
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+
+.skill-card h2 {
+    color: #7045bd;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.skill-card p {
+    color: #333333;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+/* Project Cards */
+
+.project-card {
+    background: #ffffff;
+    color: #222222;
+    padding: 30px;
+    border-radius: 18px;
+    min-height: 230px;
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+
+.project-card h2 {
+    color: #7045bd;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.project-card p {
+    color: #333333;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.project-card h3 {
+    color: #7045bd;
+    font-size: 15px;
+    margin-top: 20px;
+}
+
+/* Hover Effect */
+
+.skill-card:hover,
+.project-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 8px 25px rgba(128, 80, 220, 0.2);
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 900px) {
+    .skills-container,
+    .projects-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .skills-container,
+    .projects-container {
+        grid-template-columns: 1fr;
+    }
+}
+

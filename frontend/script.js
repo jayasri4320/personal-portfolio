@@ -1,85 +1,41 @@
 
-// Load projects from backend
+const BACKEND_URL = "https://personal-portfolio-6-bgjo.onrender.com";
 
-async function loadProjects() {
-    try {
-        const response = await fetch("/projects");
-
-        if (!response.ok) {
-            throw new Error("Unable to load projects");
-        }
-
-        const projects = await response.json();
-
-        const projectList = document.getElementById("project-list");
-        projectList.innerHTML = "";
-
-        projects.forEach(project => {
-            const card = document.createElement("div");
-            card.className = "project-card";
-
-            card.innerHTML = `
-                <h2>${project.title}</h2>
-                <p>${project.description || ""}</p>
-                <p><b>Technologies:</b> ${project.technologies || ""}</p>
-                <a href="${project.github_link || "#"}"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                   View on GitHub
-                </a>
-            `;
-
-            projectList.appendChild(card);
-        });
-
-    } catch (error) {
-        console.error("Error loading projects:", error);
-    }
-}
-
-// Load projects when page opens
-loadProjects();
-
-// Contact Form Submission
 const contactForm = document.getElementById("contactForm");
 
 if (contactForm) {
     contactForm.addEventListener("submit", async function(event) {
-
         event.preventDefault();
 
-        const name = document.getElementById("name").value;
-        const email = document.getElementById("email").value;
-        const message = document.getElementById("message").value;
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const message = document.getElementById("message").value.trim();
 
         try {
-            const response = await fetch("/contact", {
+            const response = await fetch(`${BACKEND_URL}/contact`, {
                 method: "POST",
-
                 headers: {
                     "Content-Type": "application/json"
                 },
-
                 body: JSON.stringify({
-                    name: name,
-                    email: email,
-                    message: message
+                    name,
+                    email,
+                    message
                 })
             });
 
             const result = await response.json();
 
             if (!response.ok) {
-                throw new Error(result.error || "Something went wrong");
+                throw new Error(result.error || "Submission failed");
             }
 
-            alert("Message sent successfully!");
-
+            alert("Your message was submitted successfully!");
             contactForm.reset();
 
         } catch (error) {
-            console.error(error);
-            alert("Unable to send message. Please try again.");
+            console.error("Contact form error:", error);
+            alert("Unable to send your message. Please try again.");
         }
     });
 }
