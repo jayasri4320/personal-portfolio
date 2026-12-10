@@ -7,9 +7,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(cors({
-    origin: [
-        "https://personal-portfolio-5-j497.onrender.com"
-    ]
+    origin: "https://personal-portfolio-9-nm2e.onrender.com"
 }));
 
 app.use(express.json());
