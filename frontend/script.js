@@ -1,5 +1,5 @@
 
-const BACKEND_URL = "https://personal-portfolio-7-x3vz.onrender.com";
+const BACKEND_URL = "https://personal-portfolio-22.onrender.com";
 
 const contactForm = document.getElementById("contactForm");
 
