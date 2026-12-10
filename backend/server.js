@@ -1,7 +1,7 @@
 
 const express = require("express");
 const cors = require("cors");
-const Database = require("better-sqlite3");
+const { MongoClient } = require("mongodb");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -12,23 +12,14 @@ app.use(cors({
 
 app.use(express.json());
 
-const db = new Database("portfolio.db");
-
-db.exec(`
-    CREATE TABLE IF NOT EXISTS messages (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        name TEXT NOT NULL,
-        email TEXT NOT NULL,
-        message TEXT NOT NULL,
-        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
-    )
-`);
+let messagesCollection;
 
 app.get("/", (req, res) => {
     res.send("Portfolio Backend is Running!");
 });
 
-app.post("/contact", (req, res) => {
+// Save contact messages in MongoDB
+app.post("/contact", async (req, res) => {
     const { name, email, message } = req.body;
 
     if (!name || !email || !message) {
@@ -38,19 +29,20 @@ app.post("/contact", (req, res) => {
     }
 
     try {
-        const insert = db.prepare(`
-            INSERT INTO messages (name, email, message)
-            VALUES (?, ?, ?)
-        `);
-
-        insert.run(name.trim(), email.trim(), message.trim());
+        await messagesCollection.insertOne({
+            name: name.trim(),
+            email: email.trim(),
+            message: message.trim(),
+            createdAt: new Date()
+        });
 
         res.status(201).json({
             success: true,
             message: "Message saved successfully!"
         });
+
     } catch (error) {
-        console.error(error);
+        console.error("MongoDB insert error:", error);
 
         res.status(500).json({
             error: "Unable to save message."
@@ -58,6 +50,27 @@ app.post("/contact", (req, res) => {
     }
 });
 
-app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
-});
+// Connect to MongoDB
+async function startServer() {
+    try {
+        const client = new MongoClient(process.env.MONGODB_URI);
+
+        await client.connect();
+
+        const database = client.db("portfolio");
+
+        messagesCollection = database.collection("messages");
+
+        console.log("MongoDB connected successfully!");
+
+        app.listen(PORT, () => {
+            console.log(`Server running on port ${PORT}`);
+        });
+
+    } catch (error) {
+        console.error("MongoDB connection failed:", error);
+        process.exit(1);
+    }
+}
+
+startServer();
